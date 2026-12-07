@@ -1,3 +1,4 @@
+#include <algorithm>
 #pragma once
 
 #include "Config.h"
@@ -28,11 +29,11 @@ class BoingMode : public DisplayMode {
 
   void drawShadow(U8G2* u8g2, int cx, int cy, int rx, int ry) {
     for (int y = -ry; y <= ry; y++) {
-      float yy = (float)y / (float)ry;
+      float yy = static_cast<float>(y) / static_cast<float>(ry);
       float inside = 1.0f - yy * yy;
       if (inside <= 0)
         continue;
-      int half = (int)(rx * sqrtf(inside));
+      int half = static_cast<int>(rx * sqrtf(inside));
       DisplayManager::drawHLine(u8g2, cx - half, cy + y, 2 * half + 1);
       yield();
     }
@@ -46,8 +47,8 @@ class BoingMode : public DisplayMode {
 
     for (int py = minY; py <= maxY; py++) {
       for (int px = minX; px <= maxX; px++) {
-        float nx = (px - cx) / (float)rx;
-        float ny = (py - cy) / (float)ry;
+        float nx = (px - cx) / static_cast<float>(rx);
+        float ny = (py - cy) / static_cast<float>(ry);
         float rr = nx * nx + ny * ny;
         if (rr > 1.0f)
           continue;
@@ -57,8 +58,8 @@ class BoingMode : public DisplayMode {
         float lat = asinf(clampf(ny, -1.0f, 1.0f));
 
         // Checker pattern
-        int u = (int)floorf((lon + rot) * 3.0f);
-        int v = (int)floorf(lat * 3.0f);
+        int u = static_cast<int>(floorf((lon + rot) * 3.0f));
+        int v = static_cast<int>(floorf(lat * 3.0f));
 
         bool on = ((u + v) & 1) == 0;
 
@@ -107,14 +108,14 @@ class BoingMode : public DisplayMode {
     float phase = t * (2.0f * 3.1415926f) * BOUNCE_FREQ;
     float bounce01 = 0.5f * (1.0f - cosf(phase));
 
-    float yPos = (float)FLOOR_Y - bounce01 * BOUNCE_HEIGHT;
+    float yPos = static_cast<float>(FLOOR_Y) - bounce01 * BOUNCE_HEIGHT;
 
     // Squash/stretch
     float squash = 1.0f - (1.0f - bounce01) * 0.35f;
     float stretch = 1.0f + (1.0f - bounce01) * 0.20f;
 
-    int rx = (int)(R0 * (1.0f / squash));
-    int ry = (int)(R0 * squash * stretch);
+    int rx = static_cast<int>(R0 * (1.0f / squash));
+    int ry = static_cast<int>(R0 * squash * stretch);
 
     // Rotate pattern
     rotPhase += (xDir * 1.8f) * dt;
@@ -129,14 +130,14 @@ class BoingMode : public DisplayMode {
     DisplayManager::drawHLine(u8g2, 0, FLOOR_LINE_Y, W);
 
     // Shadow
-    int sx = (int)xPos;
+    int sx = static_cast<int>(xPos);
     int shadowY = FLOOR_Y;
-    int srx = (int)(rx * (1.2f + (1.0f - bounce01) * 0.6f));
-    int sry = (int)(2 + (1.0f - bounce01) * 2);
+    int srx = static_cast<int>(rx * (1.2f + (1.0f - bounce01) * 0.6f));
+    int sry = static_cast<int>(2 + (1.0f - bounce01) * 2);
     drawShadow(u8g2, sx, shadowY, srx, sry);
 
     // Ball
-    drawBoingBall(u8g2, (int)xPos, (int)yPos, rx, ry, rotPhase);
+    drawBoingBall(u8g2, static_cast<int>(xPos), static_cast<int>(yPos), rx, ry, rotPhase);
 
     // Label
     u8g2->setFont(u8g2_font_5x7_tf);

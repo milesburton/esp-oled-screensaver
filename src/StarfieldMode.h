@@ -27,8 +27,8 @@ class StarfieldMode : public DisplayMode {
   }
 
   void initStar(Star& s) {
-    s.x = (int16_t)((nextRand() % (2 * MAX_DEPTH)) - MAX_DEPTH);
-    s.y = (int16_t)((nextRand() % (2 * MAX_DEPTH)) - MAX_DEPTH);
+    s.x = static_cast<int16_t>((nextRand() % (2 * MAX_DEPTH)) - MAX_DEPTH);
+    s.y = static_cast<int16_t>((nextRand() % (2 * MAX_DEPTH)) - MAX_DEPTH);
     s.z = MAX_DEPTH;
   }
 
@@ -40,8 +40,8 @@ class StarfieldMode : public DisplayMode {
   void begin() override {
     seed = millis() ^ 0xDEADBEEF;
     for (int i = 0; i < NUM_STARS; i++) {
-      stars[i].x = (int16_t)((nextRand() % (2 * MAX_DEPTH)) - MAX_DEPTH);
-      stars[i].y = (int16_t)((nextRand() % (2 * MAX_DEPTH)) - MAX_DEPTH);
+      stars[i].x = static_cast<int16_t>((nextRand() % (2 * MAX_DEPTH)) - MAX_DEPTH);
+      stars[i].y = static_cast<int16_t>((nextRand() % (2 * MAX_DEPTH)) - MAX_DEPTH);
       stars[i].z = (uint8_t)(1 + nextRand() % MAX_DEPTH);
     }
   }

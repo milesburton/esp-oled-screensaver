@@ -8,6 +8,8 @@
 #include "DisplayManager.h"
 #include "DisplayMode.h"
 
+#include <cstdio>
+
 class PacManMode : public DisplayMode {
  public:
   struct Entity {
@@ -49,15 +51,15 @@ class PacManMode : public DisplayMode {
 
   static bool isCorridor(int col, int row) { return !isWall(col, row); }
 
-  static int tilePixX(float col) { return GRID_X + (int)(col * TILE) + TILE / 2; }
-  static int tilePixY(float row) { return GRID_Y + (int)(row * TILE) + TILE / 2; }
+  static int tilePixX(float col) { return GRID_X + static_cast<int>(col * TILE) + TILE / 2; }
+  static int tilePixY(float row) { return GRID_Y + static_cast<int>(row * TILE) + TILE / 2; }
 
   void moveEntity(Entity& e, float dt) {
     float nx = e.x + e.dx * e.speed * dt;
     float ny = e.y + e.dy * e.speed * dt;
 
-    int col = (int)(nx + 0.5f);
-    int row = (int)(ny + 0.5f);
+    int col = static_cast<int>(nx + 0.5f);
+    int row = static_cast<int>(ny + 0.5f);
 
     if (!isWall(col, row)) {
       e.x = nx;
@@ -75,8 +77,8 @@ class PacManMode : public DisplayMode {
   }
 
   void turnPacMan() {
-    int col = (int)roundf(pac.x);
-    int row = (int)roundf(pac.y);
+    int col = static_cast<int>(roundf(pac.x));
+    int row = static_cast<int>(roundf(pac.y));
     if (fabsf(pac.x - col) > 0.1f || fabsf(pac.y - row) > 0.1f)
       return;
 
@@ -85,7 +87,7 @@ class PacManMode : public DisplayMode {
     int bestDots = -1;
 
     for (int d = 0; d < 4; d++) {
-      if (dirs[d][0] == -(int)pac.dx && dirs[d][1] == -(int)pac.dy)
+      if (dirs[d][0] == -static_cast<int>(pac.dx) && dirs[d][1] == -static_cast<int>(pac.dy))
         continue;
       int nc = col + dirs[d][0];
       int nr = row + dirs[d][1];
@@ -113,15 +115,15 @@ class PacManMode : public DisplayMode {
   }
 
   void turnGhost(Ghost& g) {
-    int col = (int)roundf(g.x);
-    int row = (int)roundf(g.y);
+    int col = static_cast<int>(roundf(g.x));
+    int row = static_cast<int>(roundf(g.y));
     if (fabsf(g.x - col) > 0.1f || fabsf(g.y - row) > 0.1f)
       return;
 
     static const int8_t dirs[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
-    int pcol = (int)roundf(pac.x);
-    int prow = (int)roundf(pac.y);
+    int pcol = static_cast<int>(roundf(pac.x));
+    int prow = static_cast<int>(roundf(pac.y));
 
     int bestDir = -1;
     int bestDist = 9999;
@@ -129,7 +131,7 @@ class PacManMode : public DisplayMode {
     bool fleeing = (g.scatter > 0);
 
     for (int d = 0; d < 4; d++) {
-      if (dirs[d][0] == -(int)g.dx && dirs[d][1] == -(int)g.dy)
+      if (dirs[d][0] == -static_cast<int>(g.dx) && dirs[d][1] == -static_cast<int>(g.dy))
         continue;
       int nc = col + dirs[d][0];
       int nr = row + dirs[d][1];
@@ -167,8 +169,8 @@ class PacManMode : public DisplayMode {
   }
 
   int eatDot() {
-    int col = (int)roundf(pac.x);
-    int row = (int)roundf(pac.y);
+    int col = static_cast<int>(roundf(pac.x));
+    int row = static_cast<int>(roundf(pac.y));
     if (isCorridor(col, row) && dots[row][col]) {
       dots[row][col] = false;
       return 1;
@@ -234,9 +236,9 @@ class PacManMode : public DisplayMode {
     static constexpr int pr = 3;
 
     for (int dy2 = -pr; dy2 <= pr; dy2++) {
-      int half = (int)sqrtf((float)(pr * pr - dy2 * dy2));
+      int half = static_cast<int>(sqrtf(static_cast<float>(pr * pr - dy2 * dy2)));
       for (int dx2 = -half; dx2 <= half; dx2++) {
-        float angle = atan2f((float)dy2, (float)dx2);
+        float angle = atan2f(static_cast<float>(dy2), static_cast<float>(dx2));
         float mouthAngle = (mouthPhase < 4) ? (mouthPhase / 4.0f) * (3.14159f / 3.0f)
                                             : ((8 - mouthPhase) / 4.0f) * (3.14159f / 3.0f);
 

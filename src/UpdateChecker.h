@@ -50,7 +50,7 @@ static constexpr uint32_t FORCE_CHECK_COOLDOWN_MS = 60 * 1000;
 static constexpr uint32_t HTTP_TIMEOUT_MS = 10000;
 
 static constexpr const char* GITHUB_API_URL =
-    "https://api.github.com/repos/milesburton/esp-oled-screensaver/releases/latest";
+    "https://api.github.com/repos/milesburton/esp-oled-screensaver/releases/latest";  // NOLINT
 
 static bool updateAvailable = false;
 static char availableVersionStr[16] = {0};

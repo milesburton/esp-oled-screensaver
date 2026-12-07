@@ -10,6 +10,8 @@
 #include "DisplayManager.h"
 #include "DisplayMode.h"
 
+#include <cstdio>
+
 class ClockMode : public DisplayMode {
  public:
   static const char* DAY_NAMES[7];

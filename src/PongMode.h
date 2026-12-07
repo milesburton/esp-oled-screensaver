@@ -1,3 +1,4 @@
+#include <cstdio>
 #pragma once
 
 #include "Config.h"

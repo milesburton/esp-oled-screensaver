@@ -4,6 +4,8 @@
 
 #include "Logger.h"
 
+#include <cstdio>
+
 namespace UpdateManager {
 // EEPROM layout for auto-update preferences:
 // Byte 128: Magic number (0xBB indicates valid auto-update settings)

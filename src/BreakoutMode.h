@@ -8,6 +8,8 @@
 #include "DisplayManager.h"
 #include "DisplayMode.h"
 
+#include <cstdio>
+
 class BreakoutMode : public DisplayMode {
  private:
   static constexpr int W = Config::DISPLAY_WIDTH;
@@ -127,7 +129,7 @@ class BreakoutMode : public DisplayMode {
     if (paddleX < 0)
       paddleX = 0;
     if (paddleX + PADDLE_W > W)
-      paddleX = (float)(W - PADDLE_W);
+      paddleX = static_cast<float>(W - PADDLE_W);
   }
 
   void render(U8G2* u8g2) {
@@ -144,8 +146,8 @@ class BreakoutMode : public DisplayMode {
       }
     }
 
-    DisplayManager::drawFrame(u8g2, (int)paddleX, PADDLE_Y, PADDLE_W, PADDLE_H);
-    DisplayManager::drawCircle(u8g2, (int)ballX, (int)ballY, BALL_R);
+    DisplayManager::drawFrame(u8g2, static_cast<int>(paddleX), PADDLE_Y, PADDLE_W, PADDLE_H);
+    DisplayManager::drawCircle(u8g2, static_cast<int>(ballX), static_cast<int>(ballY), BALL_R);
 
     char scoreBuf[8];
     snprintf(scoreBuf, sizeof(scoreBuf), "%d", score);

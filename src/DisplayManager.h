@@ -7,6 +7,8 @@
 #include "DisplayMode.h"
 #include "Logger.h"
 
+#include <cstdio>
+
 class DisplayManager {
  private:
   U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2_ssd;
@@ -46,8 +48,8 @@ class DisplayManager {
     if (!Config::runtime.oledEnabled)
       return;
 
-    u8g2 = (Config::runtime.driver == Config::OledDriver::SSD1306) ? (U8G2*)&u8g2_ssd
-                                                                   : (U8G2*)&u8g2_sh;
+    u8g2 = (Config::runtime.driver == Config::OledDriver::SSD1306) ? static_cast<U8G2*>(&u8g2_ssd)
+                                                                   : static_cast<U8G2*>(&u8g2_sh);
 
     u8g2->setI2CAddress(Config::OLED_ADDR << 1);
     u8g2->begin();
