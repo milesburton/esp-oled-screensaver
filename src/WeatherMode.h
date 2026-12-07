@@ -13,6 +13,8 @@
 #include "DisplayMode.h"
 #include "Logger.h"
 
+#include <cstdio>
+
 class WeatherMode : public DisplayMode {
  private:
   enum class WxState : uint8_t { IDLE, DONE, ERROR };

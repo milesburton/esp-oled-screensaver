@@ -7,6 +7,8 @@
 
 #include <Updater.h>
 #include <WiFiClientSecure.h>
+
+#include <cstdio>
 #endif
 
 #include "Config.h"

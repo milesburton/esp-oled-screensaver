@@ -25,6 +25,9 @@
 #include "UpdateChecker.h"
 #include "UpdateManager.h"
 
+#include <algorithm>
+#include <cstdio>
+
 class NetworkManager {
  private:
   ESP8266WebServer http;

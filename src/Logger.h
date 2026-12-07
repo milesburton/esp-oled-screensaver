@@ -4,6 +4,8 @@
 
 #include <WiFiClient.h>
 
+#include <cstdio>
+
 class Logger {
  public:
   enum class Level : uint8_t { DEBUG = 0, INFO = 1, WARN = 2, ERROR = 3 };
@@ -30,7 +32,7 @@ class Logger {
     va_start(args, fmt);
     int written = vsnprintf(buf, sizeof(buf), fmt, args);
     va_end(args);
-    if (written >= (int)sizeof(buf)) {
+    if (written >= static_cast<int>(sizeof(buf))) {
       buf[sizeof(buf) - 4] = '.';
       buf[sizeof(buf) - 3] = '.';
       buf[sizeof(buf) - 2] = '.';
@@ -50,7 +52,7 @@ class Logger {
     va_start(args, fmt);
     int written = vsnprintf(buf, sizeof(buf), fmt, args);
     va_end(args);
-    if (written >= (int)sizeof(buf)) {
+    if (written >= static_cast<int>(sizeof(buf))) {
       buf[sizeof(buf) - 4] = '.';
       buf[sizeof(buf) - 3] = '.';
       buf[sizeof(buf) - 2] = '.';

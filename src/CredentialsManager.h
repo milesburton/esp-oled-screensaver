@@ -4,6 +4,8 @@
 
 #include "Logger.h"
 
+#include <cstdio>
+
 namespace CredentialsManager {
 // EEPROM layout:
 // Byte 0: Magic number (0xAA indicates valid credentials)

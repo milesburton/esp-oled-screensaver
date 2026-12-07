@@ -6,6 +6,8 @@
 #include "DisplayManager.h"
 #include "DisplayMode.h"
 
+#include <cstdio>
+
 class StatusMode : public DisplayMode {
  public:
   const char* getName() const override { return "status"; }

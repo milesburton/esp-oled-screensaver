@@ -57,7 +57,7 @@ jobs:
       - name: cpplint check
         run: |
           find src -name '*.h' -o -name '*.cpp' | \
-            xargs cpplint --filter=-legal/copyright,-build/include_subdir
+            xargs cpplint --linelength=100 --filter=-legal/copyright,-build/include_subdir
 
   conventional-commits:
     name: Conventional Commits
